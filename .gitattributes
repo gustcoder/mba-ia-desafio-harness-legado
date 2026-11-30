@@ -1,0 +1,6 @@
+# Força LF em tudo: scripts bash com CRLF quebram (ex.: core.autocrlf=true no WSL/Windows).
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
