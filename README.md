@@ -1,3 +1,9 @@
+# 🚀 Desafio MBA Engenharia de Software com IA - Full Cycle
+
+![Status](https://img.shields.io/badge/Status-Concluido-green?style=for-the-badge&logo=github)
+![IA](https://img.shields.io/badge/Focus-AI%20Engineering-blueviolet?style=for-the-badge&logo=openai)
+![FullCycle](https://img.shields.io/badge/School-FullCycle-yellow?style=for-the-badge)
+
 # Balcão
 
 Central de chamados. Clientes abrem chamados, uma IA faz a triagem (categoria e prioridade) em segundo plano,
@@ -10,7 +16,7 @@ atendentes assumem, respondem e resolvem, e o admin acompanha as estatísticas.
 
 Agentes de código: comecem pelo [AGENTS.md](AGENTS.md).
 
-## Como rodar
+## :arrow_forward: Como rodar
 
 **Pré-requisitos:** Linux ou macOS (no Windows, use o WSL), Node.js 22 ou superior, Docker com `docker compose` e Git.
 Nada mais precisa estar instalado: as dependências do projeto são instaladas pela subida.
@@ -48,7 +54,7 @@ Elas ficam gravadas em `.balcao/state.env` e se repetem nas próximas subidas. O
 Para usar a OpenAI, ponha `AI_MODE=openai` e `OPENAI_API_KEY` no `api/.env` e rode `npm run up` de novo:
 a subida só reescreve as chaves da cópia (banco, porta, anexos, CORS) e preserva as demais.
 
-## Contas da seed
+## :key: Contas da seed
 
 | Perfil | E-mail | Senha |
 |---|---|---|
@@ -56,7 +62,7 @@ a subida só reescreve as chaves da cópia (banco, porta, anexos, CORS) e preser
 | atendente | `agente@balcao.dev` | `Agente@123` |
 | cliente | `cliente@balcao.dev` | `Cliente@123` |
 
-## Gates
+## :lock: Gates
 
 `npm run gates` roda as verificações em paralelo, sem parar na primeira falha. Ele mostra o detalhe de cada uma
 (linha, mensagem) e termina com a lista de violações, uma por linha, no formato `ID arquivo` (para dependência
@@ -111,7 +117,7 @@ sufixo `.modelo` (ex.: `kit-gates/violacoes/R2-a-fetch-na-pagina/arquivos/web/sr
 se algum falhar. O `npm run up` ativa o hook com `git config core.hooksPath .githooks`, então num clone novo ele já
 vale depois da primeira subida.
 
-## Decisões
+## :balance_scale: Decisões
 
 **Como as cópias foram isoladas.**
 
@@ -169,12 +175,12 @@ guiado pela saída dos gates, sem supressão e sem excluir arquivo das verifica�
 - **Regras aprendidas:** o `AGENTS.md` ganhou as regras que vieram dos erros da sessão: rodar o kit depois de mexer em
   config de gate, nunca pular o hook e conferir o lockfile depois de `npm install`/`uninstall`.
 
-## Registro de incidentes
+## :record_button: Registro de incidentes
 
 Os erros que os agentes cometeram durante este trabalho, e a mudança no harness que cada um gerou, estão em
 [docs/incidentes.md](docs/incidentes.md).
 
-## Problemas comuns
+## :x: Problemas comuns
 
 - **A subida diz que o Docker não responde:** inicie o Docker (no WSL, o Docker Desktop com a integração do WSL
   ligada) e rode `npm run up` de novo.
@@ -184,3 +190,16 @@ Os erros que os agentes cometeram durante este trabalho, e a mudança no harness
 - **Erro de CORS no navegador:** abra o front pela URL `http://localhost:<porta>` informada pela subida (e não por
   `127.0.0.1`).
 - **Quero começar do zero esta cópia:** `npm run down -- --volumes` e depois `npm run up`.
+
+## :mag: Evidências
+Cópia A (rodando como Admin)
+<img width="1913" height="416" alt="image" src="https://github.com/user-attachments/assets/4639ba73-12cc-4d5e-b8cb-b46e65596e7a" />
+
+Cópia B (rodando como Atendente)
+<img width="1908" height="399" alt="image" src="https://github.com/user-attachments/assets/a08104ea-807d-4d8f-ba8a-60c51f94ccb9" />
+
+Cópia C (rodando como Cliente)
+<img width="1909" height="327" alt="image" src="https://github.com/user-attachments/assets/22a74a07-5cc4-4464-90f4-7b8d5578edc9" />
+
+
+
