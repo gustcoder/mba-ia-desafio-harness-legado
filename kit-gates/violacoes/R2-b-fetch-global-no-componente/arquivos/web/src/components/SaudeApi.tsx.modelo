@@ -1,0 +1,5 @@
+import { API_URL } from '../config/env'
+
+export function apiNoAr(): Promise<boolean> {
+  return window.fetch(`${API_URL}/api/health`).then((res) => res.ok)
+}

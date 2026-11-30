@@ -2,10 +2,6 @@ export function formatDate(iso: string) {
   return new Date(iso).toLocaleString('pt-BR')
 }
 
-export function formatCurrency(value: number) {
-  return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
-}
-
 export function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
@@ -30,4 +26,8 @@ export const priorityLabels: Record<string, string> = {
   medium: 'Média',
   high: 'Alta',
   urgent: 'Urgente',
+}
+
+export function errorMessage(err: unknown) {
+  return err instanceof Error ? err.message : String(err)
 }
