@@ -1,3 +1,6 @@
 node_modules
 .env
 dist
+.specs
+# runtime de cada cópia (estado, logs, anexos), criado pelo npm run up
+.balcao/

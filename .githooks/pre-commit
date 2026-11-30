@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+# Hook de pre-commit do Balcão (ativado pelo `npm run up` via `git config core.hooksPath .githooks`).
+# Roda os gates completos, que incluem:
+#   G1 tipos  -> tsc --noEmit em api/ e web/
+#   G2 lint   -> eslint api web --max-warnings 0
+#   e também G3-G10, R1 e R2 (veja scripts/gates.mjs).
+# Se qualquer gate falhar, o commit é bloqueado.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-commit: rodando os gates (tipos, lint, testes, dependências, código morto)..."
+if ! node scripts/gates.mjs; then
+  echo ""
+  echo "Commit bloqueado pelos gates. Corrija as violações listadas acima e tente de novo."
+  exit 1
+fi
