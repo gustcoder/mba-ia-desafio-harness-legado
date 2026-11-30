@@ -202,6 +202,7 @@ Cópia C (rodando como Cliente)
 <img width="1909" height="327" alt="image" src="https://github.com/user-attachments/assets/22a74a07-5cc4-4464-90f4-7b8d5578edc9" />
 
 Gates OK
+
 <img width="592" height="325" alt="image" src="https://github.com/user-attachments/assets/ccca81f0-23fe-4d03-a546-87d48a71c309" />
 
 
